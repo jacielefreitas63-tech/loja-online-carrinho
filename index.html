@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doce Viagem — Loja de produtos infantis, viagens e presentes</title>
+  <meta name="description" content="Doce Viagem: loja online fictícia com produtos infantis, itens de viagem e presentes. Vitrine, carrinho, frete e finalização pelo WhatsApp.">
+  <meta property="og:title" content="Doce Viagem — Produtos infantis, viagens e presentes">
+  <meta property="og:description" content="Vitrine, carrinho e checkout pelo WhatsApp. Frete grátis em compras acima de R$ 199.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#e85d75">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="#topo" aria-label="Doce Viagem — início">
+        <span class="logo-mark" aria-hidden="true">🎁</span>
+        Doce <strong>Viagem</strong>
+      </a>
+      <div class="search" role="search">
+        <label class="sr-only" for="busca">Buscar produtos</label>
+        <input id="busca" type="search" placeholder="Buscar produto… ex.: mochila, pelúcia" autocomplete="off">
+      </div>
+      <button class="cart-btn" id="abrirCarrinho" type="button" aria-label="Abrir carrinho">
+        🛒 Carrinho <span class="cart-count" id="contadorCarrinho">0</span>
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    </div>
+    <nav class="nav container" id="nav" aria-label="Categorias">
+      <button class="chip active" type="button" data-categoria="todos">Todos</button>
+      <button class="chip" type="button" data-categoria="infantil">Infantil</button>
+      <button class="chip" type="button" data-categoria="viagens">Viagens</button>
+      <button class="chip" type="button" data-categoria="presentes">Presentes</button>
+    </nav>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Produtos infantis • Viagens • Presentes</p>
+        <h1>Tudo para os pequenos e para a sua próxima viagem.</h1>
+        <p class="lead">Escolha na vitrine, monte seu carrinho e finalize pelo WhatsApp. Frete grátis em compras acima de R$ 199.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#vitrine">Ver produtos</a>
+          <a class="btn btn-outline" href="#como-funciona">Como comprar</a>
+        </div>
+        <ul class="hero-trust">
+          <li><strong>Frete grátis</strong> acima de R$ 199</li>
+          <li><strong>Pix e cartão</strong> no WhatsApp</li>
+          <li><strong>Troca fácil</strong> em até 7 dias</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="vitrine">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Vitrine</p>
+            <h2>Nossos produtos</h2>
+          </div>
+          <p class="result-count" id="contadorResultados" role="status"></p>
+        </div>
+        <p class="empty" id="semResultados" hidden>Nenhum produto encontrado. Tente outra busca ou categoria.</p>
+        <div class="grid" id="gradeProdutos"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="como-funciona">
+      <div class="container">
+        <p class="eyebrow">Como funciona</p>
+        <h2>Comprar é simples</h2>
+        <div class="cards">
+          <article class="card">
+            <span class="step-num">1</span>
+            <h3>Escolha os produtos</h3>
+            <p>Use a busca e os filtros por categoria para encontrar o que você procura.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">2</span>
+            <h3>Monte o carrinho</h3>
+            <p>Adicione os itens, ajuste as quantidades e calcule o frete com o seu CEP.</p>
+          </article>
+          <article class="card">
+            <span class="step-num">3</span>
+            <h3>Finalize no WhatsApp</h3>
+            <p>Seu pedido vai pronto na mensagem. A loja confirma o pagamento e o envio.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-final">
+      <div class="container">
+        <h2>Ficou com dúvida?</h2>
+        <p>Fale com a loja no WhatsApp antes de fechar o pedido.</p>
+        <a class="btn btn-light" href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20saber%20mais%20sobre%20a%20loja%20Doce%20Viagem." target="_blank" rel="noopener">Falar no WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>Doce Viagem</strong> — Projeto de portfólio. Loja fictícia, criada para demonstração. Produtos, preços, depoimentos e endereço são ilustrativos.</p>
+      <p>Feito com HTML, CSS e JavaScript — sem frameworks.</p>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="backdrop" hidden></div>
+  <aside class="drawer" id="carrinho" aria-label="Carrinho de compras" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Seu carrinho</h2>
+      <button class="close-btn" id="fecharCarrinho" type="button" aria-label="Fechar carrinho">✕</button>
+    </div>
+    <p class="cart-empty" id="carrinhoVazio">Seu carrinho está vazio. Que tal começar pela vitrine?</p>
+    <ul class="cart-list" id="listaCarrinho"></ul>
+    <div class="cart-footer" id="rodapeCarrinho" hidden>
+      <div class="frete">
+        <label for="cep">Calcular frete (CEP)</label>
+        <div class="frete-row">
+          <input id="cep" type="text" inputmode="numeric" placeholder="00000-000" maxlength="9">
+          <button class="btn btn-outline btn-small" id="calcularFrete" type="button">Calcular</button>
+        </div>
+        <p class="frete-note" id="mensagemFrete" role="status">Frete grátis em compras acima de R$ 199. Abaixo disso, R$ 19,90.</p>
+      </div>
+      <dl class="totals">
+        <div><dt>Subtotal</dt><dd id="subtotal">R$ 0,00</dd></div>
+        <div><dt>Frete</dt><dd id="valorFrete">—</dd></div>
+        <div class="total"><dt>Total</dt><dd id="total">R$ 0,00</dd></div>
+      </dl>
+      <button class="btn btn-primary btn-block" id="finalizarWhats" type="button">Finalizar pelo WhatsApp</button>
+      <button class="btn btn-ghost btn-block" id="limparCarrinho" type="button">Limpar carrinho</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
