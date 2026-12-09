@@ -1,4 +1,8 @@
 # Loja Online — Doce Viagem
+> **Demonstração ao vivo:** [https://jacielefreitas63-tech.github.io/loja-online-carrinho/](https://jacielefreitas63-tech.github.io/loja-online-carrinho/)
+>
+> ![Print do projeto](screenshot.svg)
+
 
 Loja online completa e fictícia, criada como projeto de portfólio.
 
